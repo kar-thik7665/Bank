@@ -1,0 +1,115 @@
+import java.util.Scanner;
+
+class Account {
+    // Attributes
+    private String name;
+    private String accountNumber;
+    private double balance;
+
+    // Constructor
+    public Account(String name, String accountNumber, double initialBalance) {
+        this.name = name;
+        this.accountNumber = accountNumber;
+        this.balance = initialBalance;
+    }
+
+    // Deposit money
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited $" + amount + " successfully.");
+        } else {
+            System.out.println("Invalid deposit amount.");
+        }
+    }
+
+    // Withdraw money
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn $" + amount + " successfully.");
+        } else {
+            System.out.println("Invalid or insufficient funds.");
+        }
+    }
+
+    // Display account details
+    public void displayAccount() {
+        System.out.println("\n--- Account Details ---");
+        System.out.println("Name: " + name);
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Balance: $" + balance);
+    }
+}
+
+public class AccountManagementSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Account account = null;
+
+        while (true) {
+            System.out.println("\n==== Account Management System ====");
+            System.out.println("1. Create Account");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. View Account");
+            System.out.println("5. Exit");
+            System.out.print("Choose option: ");
+            int choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    if (account == null) {
+                        scanner.nextLine(); // clear buffer
+                        System.out.print("Enter your name: ");
+                        String name = scanner.nextLine();
+                        System.out.print("Enter account number: ");
+                        String accNum = scanner.nextLine();
+                        System.out.print("Enter initial deposit: ");
+                        double initialBalance = scanner.nextDouble();
+                        account = new Account(name, accNum, initialBalance);
+                        System.out.println("Account created successfully!");
+                    } else {
+                        System.out.println("Account already exists.");
+                    }
+                    break;
+
+                case 2:
+                    if (account != null) {
+                        System.out.print("Enter amount to deposit: ");
+                        double depositAmount = scanner.nextDouble();
+                        account.deposit(depositAmount);
+                    } else {
+                        System.out.println("Please create an account first.");
+                    }
+                    break;
+
+                case 3:
+                    if (account != null) {
+                        System.out.print("Enter amount to withdraw: ");
+                        double withdrawAmount = scanner.nextDouble();
+                        account.withdraw(withdrawAmount);
+                    } else {
+                        System.out.println("Please create an account first.");
+                    }
+                    break;
+
+                case 4:
+                    if (account != null) {
+                        account.displayAccount();
+                    } else {
+                        System.out.println("No account found.");
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Exiting system. Goodbye!");
+                    scanner.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
+        }
+    }
+}
